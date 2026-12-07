@@ -1,0 +1,3 @@
+../Core/Src/adc_dual.c:20:17:read_single_channel	3
+../Core/Src/adc_dual.c:43:6:ADC_DUAL_Init	1
+../Core/Src/adc_dual.c:48:6:ADC_DUAL_ReadAndUpdate	1

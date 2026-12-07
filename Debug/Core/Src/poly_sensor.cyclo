@@ -1,0 +1,8 @@
+../Core/Src/poly_sensor.c:17:17:poly_crc16	4
+../Core/Src/poly_sensor.c:30:6:POLY_ResetDefaults	2
+../Core/Src/poly_sensor.c:56:6:POLY_Init	3
+../Core/Src/poly_sensor.c:73:7:POLY_Evaluate	6
+../Core/Src/poly_sensor.c:102:6:POLY_SetCoeffs	4
+../Core/Src/poly_sensor.c:110:6:POLY_GetCoeffs	4
+../Core/Src/poly_sensor.c:118:6:POLY_SetClamps	2
+../Core/Src/poly_sensor.c:125:9:POLY_SaveToFlash	4

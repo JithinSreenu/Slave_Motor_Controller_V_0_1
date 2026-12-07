@@ -1,0 +1,10 @@
+../Core/Src/motor_driver.c:22:6:MOTOR_Init	1
+../Core/Src/motor_driver.c:32:9:MOTOR_IsFault	3
+../Core/Src/motor_driver.c:42:9:MOTOR_GetFaultReason	1
+../Core/Src/motor_driver.c:48:6:MOTOR_TripFault	1
+../Core/Src/motor_driver.c:54:6:MOTOR_ClearFault	2
+../Core/Src/motor_driver.c:71:6:MOTOR_SetEffort	10
+../Core/Src/motor_driver.c:120:6:MOTOR_StopAll	1
+../Core/Src/motor_driver.c:130:6:MOTOR_SetEnable	3
+../Core/Src/motor_driver.c:140:9:MOTOR_IsEnabled	1
+../Core/Src/motor_driver.c:145:10:MOTOR_GetPwmDuty	2

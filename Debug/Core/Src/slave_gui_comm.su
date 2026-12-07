@@ -1,0 +1,7 @@
+../Core/Src/slave_gui_comm.c:26:13:gui_send_ack	24	static
+../Core/Src/slave_gui_comm.c:33:6:GUI_COMM_Init	8	static
+../Core/Src/slave_gui_comm.c:38:6:GUI_COMM_SendTelemetry	328	static
+../Core/Src/slave_gui_comm.c:64:6:GUI_COMM_SendConfig	856	static
+../Core/Src/slave_gui_comm.c:88:6:GUI_COMM_ExecuteCommand	288	static
+../Core/Src/slave_gui_comm.c:213:6:GUI_COMM_ProcessByte	16	static
+../Core/Src/slave_gui_comm.c:230:6:GUI_COMM_RxEvent	24	static

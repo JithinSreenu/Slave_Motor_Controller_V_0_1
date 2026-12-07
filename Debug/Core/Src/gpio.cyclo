@@ -1,0 +1,2 @@
+../Core/Src/gpio.c:12:6:MX_GPIO_Init	1
+../Core/Src/gpio.c:85:6:DMC_SetChargePump	1

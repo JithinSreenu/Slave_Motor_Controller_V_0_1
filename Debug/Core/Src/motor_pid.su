@@ -1,0 +1,5 @@
+../Core/Src/motor_pid.c:9:6:PID_Init	48	static
+../Core/Src/motor_pid.c:46:7:PID_Compute	40	static
+../Core/Src/motor_pid.c:91:6:PID_SetTunings	24	static
+../Core/Src/motor_pid.c:110:6:PID_SetLimits	32	static
+../Core/Src/motor_pid.c:126:6:PID_Reset	16	static

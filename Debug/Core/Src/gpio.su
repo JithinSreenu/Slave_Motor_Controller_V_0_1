@@ -1,2 +1,0 @@
-../Core/Src/gpio.c:12:6:MX_GPIO_Init	64	static
-../Core/Src/gpio.c:85:6:DMC_SetChargePump	16	static

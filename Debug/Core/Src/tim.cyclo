@@ -1,4 +1,0 @@
-../Core/Src/tim.c:11:6:MX_TIM3_Init	7
-../Core/Src/tim.c:47:6:HAL_TIM_PWM_MspInit	2
-../Core/Src/tim.c:55:6:HAL_TIM_PWM_MspDeInit	2
-../Core/Src/tim.c:63:6:HAL_TIM_MspPostInit	2

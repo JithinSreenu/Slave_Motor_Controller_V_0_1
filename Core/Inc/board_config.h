@@ -59,19 +59,24 @@
 /* 6. DMC Pin Definitions (Verified against STM32U585ZITxQ.xml / EM04 spec)   */
 /* ========================================================================== */
 
-/* Sensor, Op-Amp, and Charge Pump Enables */
-#define OP_EN1_GPIO_Port            GPIOH
-#define OP_EN1_Pin                  GPIO_PIN_1      /* PH1: DA1 op-amp U1     */
-#define DA1_EN_GPIO_Port            GPIOF
-#define DA1_EN_Pin                  GPIO_PIN_13     /* PF13: DA1 5V LDO U2    */
-#define OP_EN2_GPIO_Port            GPIOG
-#define OP_EN2_Pin                  GPIO_PIN_0      /* PG0: DA2 op-amp U6     */
+/* Sensor, Op-Amp, and Boost/LDO Power Enables (DMC Prototype Page 1-4) */
+#define DA_5V_EN_GPIO_Port          GPIOH
+#define DA_5V_EN_Pin                GPIO_PIN_1      /* PH1: 5V_DA_EN (U102)   */
+#define DA_3V3_EN_GPIO_Port         GPIOF
+#define DA_3V3_EN_Pin               GPIO_PIN_13     /* PF13: 3.3V_DA_EN (U104)*/
+#define OP_EN1_GPIO_Port            GPIOA
+#define OP_EN1_Pin                  GPIO_PIN_3      /* PA3: Damper op-amp U403*/
+#define OP_EN2_GPIO_Port            GPIOD
+#define OP_EN2_Pin                  GPIO_PIN_10     /* PD10: IPROPI opamp U501*/
+#define DA1_EN_GPIO_Port            GPIOG
+#define DA1_EN_Pin                  GPIO_PIN_0      /* PG0: Damper 1 enable   */
 #define DA2_EN_GPIO_Port            GPIOE
-#define DA2_EN_Pin                  GPIO_PIN_7      /* PE7: DA2 LDO U5        */
-#define CP_EN_GPIO_Port             GPIOA
-#define CP_EN_Pin                   GPIO_PIN_3      /* PA3: Charge pump U9    */
-#define DMC_EN1_GPIO_Port           GPIOD
-#define DMC_EN1_Pin                 GPIO_PIN_10     /* PD10: Power enable EN1 */
+#define DA2_EN_Pin                  GPIO_PIN_9      /* PE9: Damper 2 enable   */
+/* Legacy macro aliases for compatibility */
+#define CP_EN_GPIO_Port             DA_5V_EN_GPIO_Port
+#define CP_EN_Pin                   DA_5V_EN_Pin
+#define DMC_EN1_GPIO_Port           OP_EN2_GPIO_Port
+#define DMC_EN1_Pin                 OP_EN2_Pin
 
 /* Dual DRV8411A H-Bridge PWM (TIM3 CH1..CH4 @ 40 kHz) + Shared Fault */
 #define M1_IN1_GPIO_Port            GPIOC
@@ -109,9 +114,9 @@
 #define DMC_CAN_TX_GPIO_Port        GPIOB
 #define DMC_CAN_TX_Pin              GPIO_PIN_9      /* PB9: FDCAN1_TX (AF9)   */
 #define CAN_STB_GPIO_Port           GPIOE
-#define CAN_STB_Pin                 GPIO_PIN_0      /* PE0: TCAN334 STB       */
+#define CAN_STB_Pin                 GPIO_PIN_1      /* PE1: TCAN334 STB       */
 #define CAN_SHDN_GPIO_Port          GPIOE
-#define CAN_SHDN_Pin                GPIO_PIN_2      /* PE2: TCAN334 SHDN      */
+#define CAN_SHDN_Pin                GPIO_PIN_3      /* PE3: TCAN334 SHDN      */
 #define MCC_GPIO_Port               GPIOE
 #define MCC_GPIO_Pin                GPIO_PIN_4      /* PE4: Inter-board GPIO  */
 #define M_WKP_GPIO_Port             GPIOB

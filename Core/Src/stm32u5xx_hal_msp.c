@@ -11,7 +11,7 @@ void HAL_MspInit(void)
 
   /* Critical STM32U5 power domains:
    * - VDDA needed for ADC1 (DA1/DA2 sensors and motor current feedback)
-   * - VDDIO2 needed for Port G (PG0 OP_EN2, PG7 M12_NFAULT, PG10 USART1_RX) */
+   * - VDDIO2 needed for Port G (PG0 DA1_EN, PG7 M12_NFAULT, PG10 USART1_RX) */
   HAL_PWREx_EnableVddA();
   HAL_PWREx_EnableVddIO2();
 

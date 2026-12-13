@@ -130,7 +130,8 @@ void MOTOR_StopAll(void)
 void MOTOR_SetEnable(uint8_t enable)
 {
   g_motors_enabled = enable ? 1U : 0U;
-  DMC_SetChargePump(g_motors_enabled);
+  /* Note: DRV8411A uses an internal charge pump and coasts when IN1=IN2=0;
+   * do not turn off sensor/5V rails when motors are stopped via GUI. */
   if (!g_motors_enabled)
   {
     MOTOR_StopAll();

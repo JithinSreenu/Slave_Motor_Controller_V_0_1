@@ -2,10 +2,11 @@
  * @file    gpio.c
  * @author  Jithin Sreenu
  * @brief   EM04 DMC GPIO Initialization:
- *            - Enables sensor/op-amp power rails (PH1, PF13, PG0, PE7, PD10)
- *            - Enables 12 V charge pump (PA3 CP_EN) for DRV8411A gate drive
+ *            - Enables 5V/3.3V sensor rails (PH1 5V_DA_EN, PF13 3.3V_DA_EN)
+ *            - Enables sensor & IPROPI op-amps (PA3 OP_EN1, PD10 OP_EN2)
+ *            - Enables Damper 1 & 2 power headers (PG0 DA1_EN, PE9 DA2_EN)
  *            - Configures M12_NFAULT (PG7 input w/ pull-up)
- *            - Configures CAN transceiver control (PE0 CAN_STB, PE2 CAN_SHDN)
+ *            - Configures CAN transceiver control (PE1 CAN_STB, PE3 CAN_SHDN)
  ******************************************************************************/
 #include "gpio.h"
 
@@ -25,13 +26,13 @@ void MX_GPIO_Init(void)
   __HAL_RCC_GPIOG_CLK_ENABLE();
   __HAL_RCC_GPIOH_CLK_ENABLE();
 
-  /* Enable sensor power rails & op-amps + DRV8411A charge pump before ADC init */
-  HAL_GPIO_WritePin(OP_EN1_GPIO_Port, OP_EN1_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(DA1_EN_GPIO_Port, DA1_EN_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(OP_EN2_GPIO_Port, OP_EN2_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(DA2_EN_GPIO_Port, DA2_EN_Pin, GPIO_PIN_SET);
-  HAL_GPIO_WritePin(CP_EN_GPIO_Port,  CP_EN_Pin,  GPIO_PIN_SET);
-  HAL_GPIO_WritePin(DMC_EN1_GPIO_Port, DMC_EN1_Pin, GPIO_PIN_SET);
+  /* Enable sensor rails (5V_DA_EN, 3.3V_DA_EN), op-amps (OP_EN1/2), and DA1/2 */
+  HAL_GPIO_WritePin(DA_5V_EN_GPIO_Port,  DA_5V_EN_Pin,  GPIO_PIN_SET);
+  HAL_GPIO_WritePin(DA_3V3_EN_GPIO_Port, DA_3V3_EN_Pin, GPIO_PIN_SET);
+  HAL_GPIO_WritePin(OP_EN1_GPIO_Port,    OP_EN1_Pin,    GPIO_PIN_SET);
+  HAL_GPIO_WritePin(OP_EN2_GPIO_Port,    OP_EN2_Pin,    GPIO_PIN_SET);
+  HAL_GPIO_WritePin(DA1_EN_GPIO_Port,    DA1_EN_Pin,    GPIO_PIN_SET);
+  HAL_GPIO_WritePin(DA2_EN_GPIO_Port,    DA2_EN_Pin,    GPIO_PIN_SET);
 
   /* TCAN334 CAN transceiver standby/shutdown */
 #if DMC_MASTER_LINK_CAN
@@ -46,23 +47,23 @@ void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull  = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
 
+  GPIO_InitStruct.Pin = DA_5V_EN_Pin;
+  HAL_GPIO_Init(DA_5V_EN_GPIO_Port, &GPIO_InitStruct);
+
+  GPIO_InitStruct.Pin = DA_3V3_EN_Pin;
+  HAL_GPIO_Init(DA_3V3_EN_GPIO_Port, &GPIO_InitStruct);
+
   GPIO_InitStruct.Pin = OP_EN1_Pin;
   HAL_GPIO_Init(OP_EN1_GPIO_Port, &GPIO_InitStruct);
-
-  GPIO_InitStruct.Pin = DA1_EN_Pin;
-  HAL_GPIO_Init(DA1_EN_GPIO_Port, &GPIO_InitStruct);
 
   GPIO_InitStruct.Pin = OP_EN2_Pin;
   HAL_GPIO_Init(OP_EN2_GPIO_Port, &GPIO_InitStruct);
 
+  GPIO_InitStruct.Pin = DA1_EN_Pin;
+  HAL_GPIO_Init(DA1_EN_GPIO_Port, &GPIO_InitStruct);
+
   GPIO_InitStruct.Pin = DA2_EN_Pin | CAN_STB_Pin | CAN_SHDN_Pin;
   HAL_GPIO_Init(GPIOE, &GPIO_InitStruct);
-
-  GPIO_InitStruct.Pin = CP_EN_Pin;
-  HAL_GPIO_Init(CP_EN_GPIO_Port, &GPIO_InitStruct);
-
-  GPIO_InitStruct.Pin = DMC_EN1_Pin;
-  HAL_GPIO_Init(DMC_EN1_GPIO_Port, &GPIO_InitStruct);
 
   /* M12_NFAULT (PG7, active LOW open-drain from both DRV8411A chips) */
   GPIO_InitStruct.Pin  = M12_NFAULT_Pin;
@@ -84,5 +85,5 @@ void MX_GPIO_Init(void)
 
 void DMC_SetChargePump(uint8_t enable)
 {
-  HAL_GPIO_WritePin(CP_EN_GPIO_Port, CP_EN_Pin, enable ? GPIO_PIN_SET : GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(DA_5V_EN_GPIO_Port, DA_5V_EN_Pin, enable ? GPIO_PIN_SET : GPIO_PIN_RESET);
 }

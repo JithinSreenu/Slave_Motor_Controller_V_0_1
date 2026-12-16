@@ -20,8 +20,8 @@
 | Motor 2 Current | `M2_IFB_FLT` | **`PA7`** | `ADC1_IN12` | Analog In | DRV8411A `IPROPI` (`0.3 A = 1.2 V`) |
 | Damper 2 SIN *(opt)* | `DA2_SIN_FLT` | **`PB1`** | `ADC1_IN16` | Analog In | Active if `DMC_SENSOR_MODE_SINCOS = 1` |
 | Damper 2 COS *(opt)* | `DA2_COS_FLT` | **`PC0`** | `ADC1_IN1` | Analog In | Active if `DMC_SENSOR_MODE_SINCOS = 1` |
-| GUI VCP TX | `VCP_TX` | **`PC10`** | `UART4_TX` (`AF8`) | Out | `TP206` near ST-LINK (switchable `USART3` / `SWAP`) |
-| GUI VCP RX | `VCP_RX` | **`PC11`** | `UART4_RX` (`AF8`) | In | `TP205` near ST-LINK (switchable `USART3` / `SWAP`) |
+| GUI VCP TX | `VCP_RX` net (`UART4_TX`) | **`PC10`** | `UART4_TX` (`AF8`) | Out | `TP205` (`R220 = 0 Ω`; labeled `VCP_RX` for host RX, swappable via `DMC_VCP_SWAP_TXRX`) |
+| GUI VCP RX | `VCP_TX` net (`UART4_RX`) | **`PC11`** | `UART4_RX` (`AF8`) | In | `TP206` (`R219 = 0 Ω`; labeled `VCP_TX` for host TX, swappable via `DMC_VCP_SWAP_TXRX`) |
 | Master Link TX | `DMC_TX` | **`PB6`** | `USART1_TX` (`AF7`) | Out | Goes to **`TP304` (`UTX_CANH`)** via `R303 = 0 Ω` |
 | Master Link RX | `DMC_RX` | **`PG10`** | `USART1_RX` (`AF7`) | In | Goes to **`TP305` (`URX_CANL`)** via `R306 = 0 Ω` (`VDDIO2` req.) |
 | CAN RX / TX *(alt)* | `CAN_RX/TX` | **`PB8`/`PB9`** | `FDCAN1` (`AF9`) | I/O | Active if `DMC_MASTER_LINK_CAN = 1` |
@@ -40,8 +40,8 @@
 | **`TP202`** | `SWDIO` | `PA13` SWD Data |
 | **`TP203`** | `SWCLK` | `PA14` SWD Clock |
 | **`TP204`** | `SWO` | `PB3` SWO Trace |
-| **`TP205`** | `VCP_RX` (`PC11`) | Direct PC GUI `UART4_RX` (wire to USB-TTL `TX`) |
-| **`TP206`** | `VCP_TX` (`PC10`) | Direct PC GUI `UART4_TX` (wire to USB-TTL `RX`) |
+| **`TP205`** | `VCP_RX` (`PC10` `UART4_TX`) | MCU transmit (`UART4_TX`, wire to USB-TTL `RX`; swap via `DMC_VCP_SWAP_TXRX`) |
+| **`TP206`** | `VCP_TX` (`PC11` `UART4_RX`) | MCU receive (`UART4_RX`, wire to USB-TTL `TX`; swap via `DMC_VCP_SWAP_TXRX`) |
 | **`TP207`** | `+3.3V` | Regulated `3.3 V` logic rail |
 | **`TP208` / `TP209`** | `GND` | Common ground |
 

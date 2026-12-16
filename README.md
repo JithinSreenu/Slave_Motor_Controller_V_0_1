@@ -50,6 +50,8 @@
 | Document | Description |
 |---|---|
 | **[`USER_MANUAL.md`](USER_MANUAL.md)** | **Complete Beginner-to-Engineer User Manual** — ST-LINK vs `MCC INTERFACE` wiring, standalone & Master bench tests, all 14 CLI commands, GUI Studio v1.4.6 guide, fault troubleshooting |
+| **[`CHECKING_LOG.md`](CHECKING_LOG.md)** | **Hardware, Schematic & ELF Verification Log** — SysTick vector audit, `B-U585` ↔ DMC checks, `SlaveCard.pdf` test-point polarity, and bench checklist |
+| **[`CHANGELOG.md`](CHANGELOG.md)** | **Firmware Changelog** — chronological history of all fixes, pin updates, and verified build metrics |
 | [`docs/WIRING_AND_CONNECTIONS.md`](docs/WIRING_AND_CONNECTIONS.md) | Complete EM04 DMC pinout, `TP201..TP209` & `TP301..TP306` test points, Master wiring |
 | [`docs/SYSTEM_ARCHITECTURE.md`](docs/SYSTEM_ARCHITECTURE.md) | 1 kHz / 100 Hz / 20 Hz timing loops & architecture |
 | [`docs/COMMUNICATION_PROTOCOL.md`](docs/COMMUNICATION_PROTOCOL.md) | `USART1`/`FDCAN1` Master binary protocol & `UART4` VCP 20 Hz JSON telemetry |

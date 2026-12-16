@@ -17,7 +17,7 @@ __attribute__((weak)) void SVC_Handler(void)    {}
 void DebugMon_Handler(void)    {}
 __attribute__((weak)) void PendSV_Handler(void) {}
 
-__attribute__((weak)) void vApplicationTickHook(void)
+void SysTick_Handler(void)
 {
     HAL_IncTick();
 }

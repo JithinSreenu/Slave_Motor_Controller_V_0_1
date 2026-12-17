@@ -301,7 +301,7 @@ static void master_comm_send_bytes(const uint8_t *data, uint16_t len, uint8_t wa
         static uint8_t s_uart_tx_buf[128];
         if (len > sizeof(s_uart_tx_buf)) len = sizeof(s_uart_tx_buf);
         uint32_t t0 = HAL_GetTick();
-        while (HAL_UART_GetState(&huart1) & HAL_UART_STATE_BUSY_TX) {
+        while (huart1.gState != HAL_UART_STATE_READY) {
             if (!wait_if_busy || (HAL_GetTick() - t0) > 10U) return;
         }
         memcpy(s_uart_tx_buf, data, len);

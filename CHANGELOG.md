@@ -9,6 +9,22 @@ All notable changes to the EM04 Damper Motor Card (`DMC`) firmware are recorded 
 
 ---
 
+## [2026-12-17] — Fix `HAL_UART_STATE_BUSY_TX` Bitmask Bug Blocking All DMA TX
+
+### Root Cause Resolved
+- **Symptom:** Even after the `SysTick_Handler` fix allowed `STM32_SLAVE_MOTOR_CONTROLLER` `main()` to loop through lines `62–110`, **zero** UART DMA frames (`0x5A` Master telemetry on `USART1` and `20 Hz` JSON on `UART4` VCP) were transmitted — and GPDMA modes (`1_BareMetal_GPDMA` & `2_FreeRTOS_GPDMA`) in the test projects also printed nothing while blocking `0_BareMetal_IT` worked.
+- **Root Cause (`Drivers/STM32U5xx_HAL_Driver/Inc/stm32u5xx_hal_uart.h:324-328`):**
+  - `HAL_UART_STATE_READY = 0x20U` and `HAL_UART_STATE_BUSY_TX = 0x21U` share bit `0x20`.
+  - Checking `HAL_UART_GetState(&huart) & HAL_UART_STATE_BUSY_TX` evaluates `0x20 & 0x21 = 0x20` (**always non-zero even when idle**), causing `master_comm_send_bytes()` and `GUI_COMM_SendTelemetry()` to skip every `HAL_UART_Transmit_DMA()` call.
+
+### Changes & Verification
+1. **`Core/Src/slave_comm_master.c` (`line 304`):** Changed `while (HAL_UART_GetState(&huart1) & HAL_UART_STATE_BUSY_TX)` to `while (huart1.gState != HAL_UART_STATE_READY)`.
+2. **`Core/Src/slave_gui_comm.c` (`line 59`):** Changed `!(HAL_UART_GetState(&huart_vcp) & HAL_UART_STATE_BUSY_TX)` to `(huart_vcp.gState == HAL_UART_STATE_READY)`.
+3. **Sibling Master Firmwares Fixed Identically:** Updated `STM32B-U585IIOTA02_IDEAL/Core/Src/slave_comm.c`, `STM32_MASTER_CONTROLLER/Core/Src/slave_comm.c` & `app_ble.c`, plus both `UART_TEST_*` repos.
+4. **Build Verification:** `make -j8 all` (`Debug/`): **0 errors, 0 warnings** (`text=86161`, `data=500`, `bss=8652`).
+
+---
+
 ## [2026-12-16] — Bare-Metal `SysTick_Handler` Fix, ELF & Schematic Bring-Up Audit
 
 ### Root Cause Resolved

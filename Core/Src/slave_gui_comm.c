@@ -56,7 +56,7 @@ void GUI_COMM_SendTelemetry(float cmd1, float cmd2,
         (double)g_sensors.m1_current_mA, (double)g_sensors.m2_current_mA,
         (unsigned)MOTOR_GetFaultReason());
 
-    if (len > 0 && !(HAL_UART_GetState(&huart_vcp) & HAL_UART_STATE_BUSY_TX)) {
+    if (len > 0 && (huart_vcp.gState == HAL_UART_STATE_READY)) {
         HAL_UART_Transmit_DMA(&huart_vcp, (uint8_t *)tx_line, (uint16_t)len);
     }
 }

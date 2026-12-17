@@ -18,6 +18,8 @@
 | 7 | **Slave VCP UART (`UART4`) Net Naming** | `SlaveCard.pdf` Page 1 (`U201` pins 111/112, `TP205/TP206`, `D202`) | **NOTE (Net Polarity):** MCU `PC10` (`UART4_TX` on STM32, pin 111) → `R220 (0 Ω)` → net **`VCP_RX` (`TP205`)**; MCU `PC11` (`UART4_RX`, pin 112) → `R219 (0 Ω)` → net **`VCP_TX` (`TP206`)**. Names reflect external VCP dongle pins (`PC10` TX feeds host `VCP_RX`). | Documented in `WIRING_AND_CONNECTIONS.md` (`USB-UART RX -> TP205`, `USB-UART TX -> TP206`, or set `DMC_VCP_SWAP_TXRX=1` if crossed). |
 | 8 | **`B-U585I-IOT02A` Master Link & Stream Gate** | `STM32B-U585IIOTA02_IDEAL` (`usart.c`, `slave_comm.c`, `app_freertos.c`, `main.c`), UM2839 (`CN13`/`CN2`) | **PASS / Operational Note:** `CN13` `D1 = PD8 (USART3_TX)`, `D0 = PD9 (USART3_RX)` @ `115200 8N1` (`STMod+ CN2` must remain empty). On boot `g_dmcStreamEnabled = 0`; GUI must send `dmc stream on` (in `Unified` mode) to forward `0xAA 0x57` packets to GUI. | Verify via Serial Monitor `dmc diag` + `dmc ping` + `dmc stream on`. |
 
+| 9 | **HAL UART `BUSY_TX` DMA Gate Bug (All 5 Codebases)** | `stm32u5xx_hal_uart.h` (`READY=0x20`, `BUSY_TX=0x21`), `slave_comm_master.c:304`, `slave_gui_comm.c:59`, Master `slave_comm.c`, `app_ble.c` | **FAIL (Root Cause #2):** `(HAL_UART_GetState(&huart) & HAL_UART_STATE_BUSY_TX)` evaluates `(0x20 & 0x21) = 0x20` (always true when ready/idle!), silently dropping every `HAL_UART_Transmit_DMA` call while `while(1)` kept looping `main.c:62–110`. | Replaced with `huart.gState == HAL_UART_STATE_READY` / `!= HAL_UART_STATE_READY` across all 5 projects and rebuilt (`0` errors, `0` warnings). |
+
 ---
 
 ## 2. Build & ELF Verification Output (`2026-12-16`)

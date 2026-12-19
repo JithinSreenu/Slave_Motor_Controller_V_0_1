@@ -33,11 +33,15 @@
 #define DMC_ADC_VREF_V              (DMC_USE_INTERNAL_VREFBUF ? 2.5f : 3.3f)
 
 /* ========================================================================== */
-/* 2. Damper Angle Sensor Mode (Switchable)                                   */
-/*    0 = 2x Single-ended analog sensors: PA5 (DA1_IN), PA6 (DA2_IN) [Default]*/
-/*    1 = SIN/COS analog mode adding PB1 (DA2_SIN_FLT) + PC0 (DA2_COS_FLT)    */
+/* 2. Damper Angle Sensor Mode (Switchable — SlaveCard.pdf Page 4)            */
+/*    0 = 2x Single-ended analog sensors: PA5 (DA1.IN), PA6 (DA2.IN) [Default]*/
+/*    1 = 2x Quadrature SIN/COS mode (2 SIN + 2 COS = 4 ADC pins):            */
+/*          Damper 1: PA5 (DA1.SIN) + PA6 (DA1.COS) via atan2f()              */
+/*          Damper 2: PB1 (DA2.SIN) + PC0 (DA2.COS) via atan2f()              */
 /* ========================================================================== */
+#ifndef DMC_SENSOR_MODE_SINCOS
 #define DMC_SENSOR_MODE_SINCOS      0
+#endif
 
 /* ========================================================================== */
 /* 3. PC GUI / VCP Serial Port Selection (Switchable for PC10/PC11)           */

@@ -12,10 +12,22 @@ extern ADC_HandleTypeDef hadc1;
 DualSensor_Data_t g_sensors = {0};
 
 /* [EDIT GUIDE] Increase SAMPLES_OVERSAMPLING (4..16) for smoother readings if CPU budget allows.
- * Switch between 2x single-ended (PA5/PA6) and SIN/COS (PB1/PC0) via DMC_SENSOR_MODE_SINCOS. */
+ * Switch between 2x single-ended (PA5/PA6) and 2x SIN/COS (PA5+PA6, PB1+PC0) via DMC_SENSOR_MODE_SINCOS. */
 #define SAMPLES_OVERSAMPLING 8
 #define ADC_VREF_V           DMC_ADC_VREF_V
 #define ADC_MAX_CNT          4095.0f
+
+#if DMC_SENSOR_MODE_SINCOS
+static float sincos_to_percent(uint16_t sin_raw, uint16_t cos_raw)
+{
+    const float vmid = ADC_VREF_V * 0.5f;   /* 1.25 V @ 2.5V VREFBUF, 1.65 V @ 3.3V VREF+ */
+    float vsin = ((float)sin_raw * ADC_VREF_V / ADC_MAX_CNT) - vmid;
+    float vcos = ((float)cos_raw * ADC_VREF_V / ADC_MAX_CNT) - vmid;
+    float deg  = atan2f(vsin, vcos) * 57.2957795f;
+    if (deg < 0.0f) deg += 360.0f;
+    return (deg / 360.0f) * 100.0f;
+}
+#endif
 
 static uint16_t read_single_channel(uint32_t channel)
 {
@@ -47,23 +59,23 @@ void ADC_DUAL_Init(void)
 
 void ADC_DUAL_ReadAndUpdate(void)
 {
-    /* Single-ended analog damper sensors: PA5 (IN10) & PA6 (IN11) */
+    /* Shared front-end inputs (SlaveCard.pdf Page 4):
+     *   PA5 (ADC1_IN10): DA1.IN / DA1.SIN_FLT
+     *   PA6 (ADC1_IN11): DA2.IN / DA1.COS_FLT */
     g_sensors.raw_adc1 = read_single_channel(ADC_CHANNEL_10);
     g_sensors.raw_adc2 = read_single_channel(ADC_CHANNEL_11);
 
-    /* Evaluate 5th-order polynomial for Damper 1 & Damper 2 */
-    g_sensors.spool1_angle = POLY_Evaluate(0, (float)g_sensors.raw_adc1);
-
 #if DMC_SENSOR_MODE_SINCOS
-    /* Optional quadrature SIN/COS mode: PB1 (IN16 SIN) & PC0 (IN1 COS) */
-    uint16_t sin_raw = read_single_channel(ADC_CHANNEL_16);
-    uint16_t cos_raw = read_single_channel(ADC_CHANNEL_1);
-    float vsin = ((float)sin_raw * ADC_VREF_V / ADC_MAX_CNT) - 1.65f;
-    float vcos = ((float)cos_raw * ADC_VREF_V / ADC_MAX_CNT) - 1.65f;
-    float deg  = atan2f(vsin, vcos) * 57.2957795f;
-    if (deg < 0.0f) deg += 360.0f;
-    g_sensors.spool2_angle = (deg / 360.0f) * 100.0f;
+    /* 2x Quadrature SIN/COS mode (2 SIN + 2 COS = 4 ADC pins):
+     *   Damper 1: PA5 (DA1.SIN) + PA6 (DA1.COS)
+     *   Damper 2: PB1 (DA2.SIN) + PC0 (DA2.COS) */
+    uint16_t da2_sin_raw = read_single_channel(ADC_CHANNEL_16);
+    uint16_t da2_cos_raw = read_single_channel(ADC_CHANNEL_1);
+    g_sensors.spool1_angle = sincos_to_percent(g_sensors.raw_adc1, g_sensors.raw_adc2);
+    g_sensors.spool2_angle = sincos_to_percent(da2_sin_raw, da2_cos_raw);
 #else
+    /* 2x Single-ended analog damper sensors: PA5 (DA1.IN) & PA6 (DA2.IN) */
+    g_sensors.spool1_angle = POLY_Evaluate(0, (float)g_sensors.raw_adc1);
     g_sensors.spool2_angle = POLY_Evaluate(1, (float)g_sensors.raw_adc2);
 #endif
 

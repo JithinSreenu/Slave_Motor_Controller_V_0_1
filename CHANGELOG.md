@@ -9,6 +9,13 @@ All notable changes to the EM04 Damper Motor Card (`DMC`) firmware are recorded 
 
 ---
 
+## [2026-12-19] — Dual Quadrature SIN/COS Support (`DA1`: `PA5+PA6`, `DA2`: `PB1+PC0`)
+
+- **`Core/Inc/board_config.h`:** Clarified `DMC_SENSOR_MODE_SINCOS` documentation to match `SlaveCard.pdf` Page 4 resistor mux (`PA5/PA6` shared for `DA1.IN`/`DA2.IN` in single-ended mode or `DA1.SIN`/`DA1.COS` in SIN/COS mode; `PB1`/`PC0` for `DA2.SIN`/`DA2.COS`).
+- **`Core/Src/adc_dual.c`:** When `DMC_SENSOR_MODE_SINCOS == 1`, added `sincos_to_percent()` using `vmid = ADC_VREF_V * 0.5f` (`1.25 V` @ `2.5 V` `VREFBUF`, `1.65 V` @ `3.3 V` `VREF+`) so **both** `spool1_angle` (`PA5+PA6`) and `spool2_angle` (`PB1+PC0`) compute `atan2f()`. Single-ended mode (`0`, default) unchanged.
+
+---
+
 ## [2026-12-19] — Temporary `VREFBUF` `2.5 V` Workaround, `ADC1` Oversampling & Hardware Change Doc
 
 - **Root Cause (`SlaveCard.pdf` Page 1):** Pin 31 (`VREF+` / `C220`) only has decoupling capacitors to `GND` (no `+3.3V_A` supply). With `VREFBUF` disabled, all `ADC1` channels saturated to `4095` (`825 mA` → tripped software `OC_M1+OC_M2`, `100%` position).

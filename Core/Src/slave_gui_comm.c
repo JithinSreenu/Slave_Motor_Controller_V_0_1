@@ -188,11 +188,12 @@ void GUI_COMM_ExecuteCommand(char *cmd)
         MASTER_COMM_SetLinkMode(0U);
     }
     else if (strncasecmp(cmd, "GET_BOARD", 9) == 0) {
-        char info[160];
+        char info[192];
         snprintf(info, sizeof(info),
-            "{\"type\":\"BOARD\",\"card\":\"DMC_EM04\",\"supply\":\"%s\","
+            "{\"type\":\"BOARD\",\"card\":\"DMC_EM04\",\"supply\":\"%s\",\"vref\":\"%s\","
             "\"vcp\":\"%s\",\"swap\":%u,\"sensor\":\"%s\",\"master\":\"%s\"}\r\n",
             DMC_USE_SMPS_SUPPLY ? "SMPS" : "LDO",
+            DMC_USE_INTERNAL_VREFBUF ? "2.5V_INT" : "3.3V_EXT",
             (DMC_VCP_PORT == DMC_VCP_PORT_UART4) ? "UART4(PC10/11)" :
             ((DMC_VCP_PORT == DMC_VCP_PORT_USART3) ? "USART3(PC10/11)" : "USART2(PD5/6)"),
             (unsigned)DMC_VCP_SWAP_TXRX,

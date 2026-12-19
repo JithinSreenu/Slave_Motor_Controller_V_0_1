@@ -13,8 +13,8 @@ DualSensor_Data_t g_sensors = {0};
 
 /* [EDIT GUIDE] Increase SAMPLES_OVERSAMPLING (4..16) for smoother readings if CPU budget allows.
  * Switch between 2x single-ended (PA5/PA6) and SIN/COS (PB1/PC0) via DMC_SENSOR_MODE_SINCOS. */
-#define SAMPLES_OVERSAMPLING 4
-#define ADC_VREF_V           3.3f
+#define SAMPLES_OVERSAMPLING 8
+#define ADC_VREF_V           DMC_ADC_VREF_V
 #define ADC_MAX_CNT          4095.0f
 
 static uint16_t read_single_channel(uint32_t channel)
@@ -22,7 +22,7 @@ static uint16_t read_single_channel(uint32_t channel)
     ADC_ChannelConfTypeDef sConfig = {0};
     sConfig.Channel      = channel;
     sConfig.Rank         = ADC_REGULAR_RANK_1;
-    sConfig.SamplingTime = ADC_SAMPLETIME_36CYCLES;
+    sConfig.SamplingTime = ADC_SAMPLETIME_68CYCLES;
     sConfig.SingleDiff   = ADC_SINGLE_ENDED;
     sConfig.OffsetNumber = ADC_OFFSET_NONE;
     sConfig.Offset       = 0;

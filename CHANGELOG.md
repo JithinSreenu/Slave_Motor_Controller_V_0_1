@@ -9,6 +9,17 @@ All notable changes to the EM04 Damper Motor Card (`DMC`) firmware are recorded 
 
 ---
 
+## [2026-12-19] — Temporary `VREFBUF` `2.5 V` Workaround, `ADC1` Oversampling & Hardware Change Doc
+
+- **Root Cause (`SlaveCard.pdf` Page 1):** Pin 31 (`VREF+` / `C220`) only has decoupling capacitors to `GND` (no `+3.3V_A` supply). With `VREFBUF` disabled, all `ADC1` channels saturated to `4095` (`825 mA` → tripped software `OC_M1+OC_M2`, `100%` position).
+- **Changes:**
+  - **`Core/Inc/board_config.h`:** Added switchable `DMC_USE_INTERNAL_VREFBUF` (`1` = temporary `2.5 V` internal `VREFBUF`, `0` = external `3.3 V` after hardware jumper) and `DMC_ADC_VREF_V`.
+  - **`Core/Src/adc.c` & `Core/Src/adc_dual.c`:** Enabled `SYSCFG_VREFBUF_VOLTAGE_SCALE3` (`2.5 V`) when `DMC_USE_INTERNAL_VREFBUF == 1` (non-blocking timeout so it never hangs `Error_Handler()` if externally tied), raised `SamplingTime` to `68` cycles, bumped `SAMPLES_OVERSAMPLING` to `8×`, and switched to `DMC_ADC_VREF_V`.
+  - **`Core/Src/slave_gui_comm.c`:** Added `"vref":"2.5V_INT"|"3.3V_EXT"` field to `GET_BOARD`.
+  - **`docs/HARDWARE_CHANGES_REQUIRED.md`:** Documented permanent `VREF+ -> +3.3V_A` jumper wire, `0 Ω` checks, star ground, `220–330 Ω` UART damping resistor, and `ESP32` RC filters.
+
+---
+
 ## [2026-12-17] — Fix `HAL_UART_STATE_BUSY_TX` Bitmask Bug Blocking All DMA TX
 
 ### Root Cause Resolved

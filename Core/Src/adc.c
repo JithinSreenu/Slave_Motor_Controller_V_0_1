@@ -45,7 +45,7 @@ void MX_ADC1_Init(void)
   /* Default Rank 1: PA5 = ADC1_IN10 (DA1_IN) */
   sConfig.Channel = ADC_CHANNEL_10;
   sConfig.Rank = ADC_REGULAR_RANK_1;
-  sConfig.SamplingTime = ADC_SAMPLETIME_36CYCLES;
+  sConfig.SamplingTime = ADC_SAMPLETIME_68CYCLES;
   sConfig.SingleDiff = ADC_SINGLE_ENDED;
   sConfig.OffsetNumber = ADC_OFFSET_NONE;
   sConfig.Offset = 0;
@@ -64,6 +64,13 @@ void HAL_ADC_MspInit(ADC_HandleTypeDef *hadc)
   {
     __HAL_RCC_PWR_CLK_ENABLE();
     HAL_PWREx_EnableVddA();
+#if DMC_USE_INTERNAL_VREFBUF
+    __HAL_RCC_SYSCFG_CLK_ENABLE();
+    __HAL_RCC_VREF_CLK_ENABLE();
+    HAL_SYSCFG_VREFBUF_VoltageScalingConfig(SYSCFG_VREFBUF_VOLTAGE_SCALE3); /* 2.5 V on STM32U5 */
+    HAL_SYSCFG_VREFBUF_HighImpedanceConfig(SYSCFG_VREFBUF_HIGH_IMPEDANCE_DISABLE);
+    (void)HAL_SYSCFG_EnableVREFBUF(); /* Do not trap Error_Handler() if external VREF+ is fitted */
+#endif
 
     PeriphClkInit.PeriphClockSelection = RCC_PERIPHCLK_ADCDAC;
     PeriphClkInit.AdcDacClockSelection = RCC_ADCDACCLKSOURCE_MSIK;

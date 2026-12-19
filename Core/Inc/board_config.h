@@ -18,6 +18,21 @@
 #define DMC_USE_SMPS_SUPPLY         0
 
 /* ========================================================================== */
+/* 1b. ADC Voltage Reference (SlaveCard.pdf Page 1: Pin 31 VREF+ Check)       */
+/*     1 = Enable STM32U5 internal VREFBUF @ 2.5 V (temporary SW workaround   */
+/*         when Pin 31 VREF+ / C220 only has caps to GND and is floating).    */
+/*     0 = External VREF+ tied to +3.3V_A (set to 0 AFTER adding jumper wire  */
+/*         from Pin 31 VREF+ / C220 to +3.3V_A / C204 — see docs/HARDWARE_    */
+/*         CHANGES_REQUIRED.md!).                                             */
+/*     SAFETY: Measure Pin 31 (VREF+) vs GND before flashing with 1 — do NOT  */
+/*     enable internal VREFBUF if Pin 31 is externally connected to 3.3 V!    */
+/* ========================================================================== */
+#ifndef DMC_USE_INTERNAL_VREFBUF
+#define DMC_USE_INTERNAL_VREFBUF    1
+#endif
+#define DMC_ADC_VREF_V              (DMC_USE_INTERNAL_VREFBUF ? 2.5f : 3.3f)
+
+/* ========================================================================== */
 /* 2. Damper Angle Sensor Mode (Switchable)                                   */
 /*    0 = 2x Single-ended analog sensors: PA5 (DA1_IN), PA6 (DA2_IN) [Default]*/
 /*    1 = SIN/COS analog mode adding PB1 (DA2_SIN_FLT) + PC0 (DA2_COS_FLT)    */
